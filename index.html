@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tello Family | El Mundo de los Carritos</title>
+    <style>
+        /* ==========================================================================
+           DISEÑO PREMIUM, ELEGANTE Y PRO - ALTO CONTRASTE (FOTOS ORIGINALES)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Fredoka One', 'Nunito', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #f3f8fe; 
+            color: #111827; /* Texto principal ultra oscuro para máximo contraste */
+            padding-bottom: 40px;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Barra de Navegación Profesional */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(163, 198, 233, 0.35);
+            border-bottom: 3px solid #deeefd;
+        }
+
+        /* Logo animado de alto impacto */
+        .navbar .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #ff4757; 
+            cursor: pointer;
+            user-select: none;
+            text-shadow: 1px 1px 0px #fff;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .navbar .logo:hover {
+            transform: scale(1.05) rotate(-1deg);
+        }
+        
+        .navbar .logo span {
+            color: #ffa502; 
+            transition: color 0.3s ease;
+        }
+
+        .navbar .logo:hover span {
+            color: #2ed573; 
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2f3542; /* Color muy vivo y legible */
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links li:nth-child(1) a:hover { color: #ff4757; background: #ffeae1; }
+        .nav-links li:nth-child(2) a:hover { color: #ffa502; background: #fef5d1; }
+        .nav-links li:nth-child(3) a:hover { color: #2ed573; background: #e3f9e9; }
+
+        /* Encabezado Mágico y Elegante */
+        .header {
+            text-align: center;
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #1e90ff;
+            text-shadow: 4px 4px 0px #ffffff, 7px 7px 15px rgba(30, 144, 255, 0.2);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .header p {
+            color: #2f3542;
+            font-size: 1.3rem;
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 800;
+            line-height: 1.5;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* PANEL ADMINISTRADOR PRO */
+        .upload-panel {
+            display: none;
+            background: #ffffff;
+            border: 3px solid #1e90ff;
+            max-width: 550px;
+            margin: 0 auto 50px auto;
+            padding: 40px;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(30, 144, 255, 0.15);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .upload-panel h3 {
+            color: #1e90ff;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            border-bottom: 3px dashed #deeefd;
+            padding-bottom: 12px;
+            text-align: center;
+            font-weight: 900;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: #2f3542;
+            margin-bottom: 10px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"] {
+            width: 100%;
+            padding: 16px;
+            background: #f8fbfd;
+            border: 2.5px solid #cbdbe6;
+            border-radius: 16px;
+            font-size: 1rem;
+            color: #111827;
+            font-weight: 700;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #1e90ff;
+            background: #ffffff;
+            box-shadow: 0 0 0 5px rgba(30, 144, 255, 0.2);
+        }
+
+        .file-label {
+            display: block;
+            background: #fef5d1;
+            color: #ffa502;
+            padding: 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 900;
+            border: 2.5px dashed #ffa502;
+            text-align: center;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .file-label:hover {
+            background: #ffa502;
+            color: #ffffff;
+            transform: scale(1.02);
+        }
+
+        .upload-panel input[type="file"] { display: none; }
+
+        .btn-add {
+            background-color: #ff4757;
+            color: #ffffff;
+            border: none;
+            padding: 18px;
+            font-size: 1.15rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 6px 0px #ff2a3a;
+            transition: all 0.2s ease;
+        }
+
+        .btn-add:hover {
+            background-color: #ff6b81;
+            transform: translateY(2px);
+            box-shadow: 0 4px 0px #ff2a3a;
+        }
+        .btn-add:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0px #ff2a3a;
+        }
+
+        /* Sección de Catálogo */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #ffa502;
+            text-shadow: 3px 3px 0px #fff, 4px 4px 10px rgba(0,0,0,0.05);
+            margin: 50px 0 30px 0;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* TARJETAS DE CARRITOS ELEGANTES */
+        .product-card {
+            background: #ffffff;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 3px solid #deeefd;
+            box-shadow: 0 10px 30px rgba(163, 198, 233, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ffa502;
+            box-shadow: 0 15px 35px rgba(255, 165, 2, 0.2);
+        }
+
+        /* REGRESADO A SU TAMAÑO ORIGINAL: 260px de impacto visual */
+        .product-image-container {
+            width: 100%;
+            height: 260px; 
+            overflow: hidden;
+            background-color: #f8fbfd;
+            position: relative;
+            border-bottom: 3px solid #deeefd;
+            cursor: pointer;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Animación premium al pasar el mouse por encima */
+        .product-card:hover .product-image {
+            transform: scale(1.1) rotate(3deg) translateY(-5px);
+        }
+
+        .product-info {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+            background: #ffffff;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #111827; /* Ultra resaltado */
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: #ff4757; 
+            background: #ffeae1;
+            padding: 8px 18px;
+            border-radius: 14px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            align-self: flex-start;
+            border: 1px solid rgba(244, 71, 87, 0.2);
+        }
+
+        /* Botón Eliminar de gestión */
+        .btn-delete {
+            display: none;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 4px 0 #ff2a3a;
+            transition: all 0.2s;
+        }
+        .btn-delete:hover { background: #ff6b81; transform: translateY(2px); box-shadow: 0 2px 0 #ff2a3a;}
+
+        /* Sección de Contacto Profesional */
+        .contact-section {
+            max-width: 650px;
+            margin: 90px auto 40px auto;
+            padding: 45px 25px;
+            text-align: center;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 10px 35px rgba(163, 198, 233, 0.3);
+            border: 3px solid #deeefd;
+        }
+
+        .contact-section h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #1e90ff;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #2f3542;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+
+        /* BOTÓN DE WHATSAPP PRO */
+        .btn-contact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background-color: #ffffff;
+            border: 3px solid #2ed573;
+            color: #2ed573;
+            text-decoration: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border-radius: 20px;
+            box-shadow: 0 6px 0px #26af5f;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-contact:hover {
+            background-color: #2ed573;
+            color: #ffffff;
+            transform: translateY(2px);
+            box-shadow: 0 4px 0px #26af5f;
+        }
+
+        .btn-contact:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0px #26af5f;
+        }
+
+        .whatsapp-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-contact:hover .whatsapp-icon {
+            transform: scale(1.25) rotate(15deg);
+        }
+
+        /* FRASE FINAL */
+        .footer-quote {
+            text-align: center;
+            max-width: 750px;
+            margin: 50px auto 20px auto;
+            padding: 0 25px;
+        }
+
+        .footer-quote p {
+            font-style: italic;
+            color: #57606f;
+            font-size: 1.15rem;
+            line-height: 1.7;
+            font-weight: 700;
+            text-shadow: 1px 1px 0px #fff;
+        }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 15px 20px; }
+            .header h1 { font-size: 3rem; }
+            .catalog-grid { gap: 25px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" id="logo-secreto" onclick="contarClics()">TELLO <span>FAMILY</span></div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <div id="inicio" class="header">
+        <h1>Tello Family</h1>
+        <p>¡Modelos a escala e increíbles piezas de colección para activar tu imaginación al máximo! 🏎️✨</p>
+    </div>
+
+    <div id="panel-admin" class="upload-panel">
+        <h3>Panel de Gestión Exclusivo</h3>
+        <div class="form-group">
+            <label>Imagen del Vehículo</label>
+            <label for="foto-input" class="file-label">Cargar Archivo Local</label>
+            <input type="file" id="foto-input" accept="image/*">
+            <span id="file-chosen" style="display:block; margin-top:8px; font-size:0.85rem; color:#2f3542; text-align:center; font-weight:800;">Ningún archivo seleccionado</span>
+        </div>
+        <div class="form-group">
+            <label for="nombre-input">Nombre / Modelo de la pieza</label>
+            <input type="text" id="nombre-input" placeholder="Ej. Nissan Skyline GT-R (R34)">
+        </div>
+        <div class="form-group">
+            <label for="precio-input">Valoración Comercial (S/.)</label>
+            <input type="number" id="precio-input" placeholder="0.00" step="0.10">
+        </div>
+        <button class="btn-add" onclick="agregarAlCatalogo()">Publicar en Catálogo</button>
+    </div>
+
+    <h2 id="catalogo" class="section-title">Colección Disponible 🌟</h2>
+    <div class="catalog-grid" id="contenedor-catalogo"></div>
+
+    <div id="contacto" class="contact-section">
+        <h2>Atención Personalizada</h2>
+        <div class="contact-info">
+            <p>📍 Yurimaguas, Loreto</p>
+            <p>✉️ alantellosalas@gmail.com</p>
+        </div>
+        
+        <a href="https://wa.me/51917809122?text=Hola%20Tello%20family,%20deseo%20información%20de%20los%20carritos" class="btn-contact" target="_blank">
+            <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+            </svg>
+            ¡Consultar Disponibilidad!
+        </a>
+    </div>
+
+    <div class="footer-quote">
+        <p>"Los juguetes no son solo objetos de entretenimiento; son los primeros vehículos de la imaginación, capaces de transformar un rincón del suelo en el circuito de carreras más legendario del mundo."</p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", mostrarCarritosGuardados);
+
+        const fotoInput = document.getElementById('foto-input');
+        const fileChosen = document.getElementById('file-chosen');
+        let modoAdminActivo = false;
+        
+        let contadorClicsLogo = 0;
+        let temporizadorClics;
+
+        function contarClics() {
+            contadorClicsLogo++;
+            if (contadorClicsLogo === 1) {
+                temporizadorClics = setTimeout(() => {
+                    contadorClicsLogo = 0;
+                }, 1000);
+            } else if (contadorClicsLogo === 3) {
+                clearTimeout(temporizadorClics);
+                contadorClicsLogo = 0;
+                verificarClave();
+            }
+        }
+
+        fotoInput.addEventListener('change', function(){
+            if(this.files.length > 0) {
+                fileChosen.textContent = "✓ ¡Todo listo para publicar!";
+                fileChosen.style.color = "#2ed573";
+            }
+        });
+
+        function verificarClave() {
+            if (modoAdminActivo) {
+                document.getElementById('panel-admin').style.display = 'none';
+                alternarBotonesBorrar(false);
+                modoAdminActivo = false;
+                return;
+            }
+
+            const clave = prompt("Acceso administrador");
+            if (clave === "tellosalas2020") {
+                document.getElementById('panel-admin').style.display = 'block';
+                alternarBotonesBorrar(true);
+                modoAdminActivo = true;
+                document.getElementById('panel-admin').scrollIntoView({ behavior: 'smooth' });
+            } else if (clave !== null) {
+                alert("Acceso denegado.");
+            }
+        }
+
+        function agregarAlCatalogo() {
+            const nombre = document.getElementById('nombre-input').value.trim();
+            const precio = document.getElementById('precio-input').value.trim();
+
+            if (!fotoInput.files[0] || nombre === "" || precio === "") {
+                alert("Por favor, complete todos los campos obligatorios.");
+                return;
+            }
+
+            const lector = new FileReader();
+            lector.onload = function(evento) {
+                const base64Imagen = evento.target.result;
+
+                const nuevoCarrito = {
+                    id: Date.now(),
+                    nombre: nombre,
+                    precio: parseFloat(precio).toFixed(2),
+                    imagen: base64Imagen
+                };
+
+                let listaCarritos = JSON.parse(localStorage.getItem('tello_carritos')) || [];
+                listaCarritos.push(nuevoCarrito);
+                localStorage.setItem('tello_carritos', JSON.stringify(listaCarritos));
+
+                mostrarCarritosGuardados();
+
+                document.getElementById('nombre-input').value = "";
+                document.getElementById('precio-input').value = "";
+                fotoInput.value = "";
+                fileChosen.textContent = "Ningún archivo seleccionado";
+                fileChosen.style.color = "#2f3542";
+                
+                document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+            };
+            lector.readAsDataURL(fotoInput.files[0]);
+        }
+
+        function mostrarCarritosGuardados() {
+            const contenedor = document.getElementById('contenedor-catalogo');
+            contenedor.innerHTML = "";
+            const listaCarritos = JSON.parse(localStorage.getItem('tello_carritos')) || [];
+
+            if(listaCarritos.length === 0) {
+                contenedor.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:#57606f; font-size:1.2rem; padding: 40px; font-weight: 800;">Próximamente verás aquí nuestros carritos más veloces... 🏎️💨</p>`;
+                return;
+            }
+
+            const urlWhatsApp = "https://wa.me/51917809122?text=Hola%20Tello%20family,%20deseo%20información%20de%20los%20carritos";
+
+            listaCarritos.forEach(carrito => {
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'product-card';
+                tarjeta.innerHTML = `
+                    <button class="btn-delete" style="display: ${modoAdminActivo ? 'block' : 'none'}" onclick="eliminarCarrito(${carrito.id})">Eliminar</button>
+                    <a href="${urlWhatsApp}" target="_blank" title="Consultar por WhatsApp">
+                        <div class="product-image-container">
+                            <img src="${carrito.imagen}" alt="${carrito.nombre}" class="product-image">
+                        </div>
+                    </a>
+                    <div class="product-info">
+                        <h3 class="product-title">${carrito.nombre}</h3>
+                        <div>
+                            <span class="product-price">S/. ${carrito.precio}</span>
+                        </div>
+                    </div>
+                `;
+                contenedor.appendChild(tarjeta);
+            });
+        }
+
+        function eliminarCarrito(id) {
+            if(confirm("¿Desea retirar de forma permanente esta pieza del catálogo público?")) {
+                let listaCarritos = JSON.parse(localStorage.getItem('tello_carritos')) || [];
+                listaCarritos = listaCarritos.filter(c => c.id !== id);
+                localStorage.setItem('tello_carritos', JSON.stringify(listaCarritos));
+                mostrarCarritosGuardados();
+            }
+        }
+
+        function alternarBotonesBorrar(visible) {
+            const botones = document.querySelectorAll('.btn-delete');
+            botones.forEach(b => b.style.display = visible ? 'block' : 'none');
+        }
+    </script>
+</body>
+</html>
